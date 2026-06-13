@@ -15,7 +15,7 @@ body {
     min-height: 200vh;
 }
 
-/* 上部ヘッダー */
+/* ヘッダー */
 .header {
     position: fixed;
     top: 0;
@@ -37,7 +37,7 @@ body {
     margin: auto;
 }
 
-/* 四角い枠 */
+/* ボックス */
 .box {
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(0,247,255,0.4);
@@ -68,15 +68,15 @@ button:hover, .btn:hover {
     transform: scale(1.05);
 }
 
-/* FREE SERVER PROTECT（グレー） */
+/* FREE SERVER PROTECT */
 .free-title {
     text-align: center;
     font-size: 22px;
     font-weight: bold;
     color: #b0b0b0;
-    text-shadow: 0 0 6px rgba(255,255,255,0.2);
     margin: 20px 0 10px 0;
     letter-spacing: 2px;
+    animation: fadeGlow 2.5s ease-in-out infinite;
 }
 
 /* ゴールドセクション */
@@ -85,20 +85,55 @@ button:hover, .btn:hover {
     margin: 30px 0 10px 0;
 }
 
+/* ゴールドライン */
 .gold-line {
     width: 60%;
     height: 1px;
     margin: 0 auto 10px auto;
-    background: gold;
-    box-shadow: 0 0 8px gold;
-    opacity: 0.9;
+    background: linear-gradient(90deg, transparent, gold, transparent);
+    background-size: 200% 100%;
+    animation: lineMove 2.5s linear infinite;
 }
 
+/* PROタイトル */
 .gold {
     color: gold;
     font-size: 24px;
     font-weight: bold;
     text-shadow: 0 0 10px gold;
+    animation: goldPulse 2s ease-in-out infinite;
+}
+
+/* アニメーション */
+@keyframes fadeGlow {
+    0%, 100% {
+        opacity: 0.6;
+        text-shadow: 0 0 5px rgba(255,255,255,0.1);
+    }
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+}
+
+@keyframes goldPulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 8px gold;
+    }
+    50% {
+        transform: scale(1.03);
+        text-shadow: 0 0 20px gold;
+    }
+}
+
+@keyframes lineMove {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
 }
 
 /* スクロール余白 */
@@ -114,7 +149,6 @@ button:hover, .btn:hover {
 
 <div class="container">
 
-    <!-- 追加したタイトル -->
     <div class="free-title">FREE SERVER PROTECT</div>
 
     <div class="box">
@@ -126,7 +160,7 @@ button:hover, .btn:hover {
     </div>
 
     <div class="box">
-        <a class="btn" href="#" target="_blank">ボットを使う</a>
+        <a class="btn" href="#">ボットを使う</a>
     </div>
 
     <div class="gold-section">
